@@ -5,15 +5,25 @@ export class HomePage {
 
    private page: Page;
 
-    constructor(page: Page) {
+    constructor(page: Page) 
+    {
         this.page = page;
     }
 
     private logoutcta = () => this.page.locator("a[href='/logout']");
+    private productdetails=()=>this.page.locator("(//ul[@class='nav nav-pills nav-justified'])[1]");
 
     async getLogoutText() {
+        await this.logoutcta().waitFor({ state: "visible" });
         return await this.logoutcta().textContent();
     }
+
+    async viewproduct() {
+        await this.productdetails().waitFor({ state: "visible" });
+        return await this.productdetails().click();
+    }
+
+
 }
 
 

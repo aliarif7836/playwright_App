@@ -10,6 +10,9 @@
   
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
+    "test:auth":"playwright test --project=chromium-auth",
+    "test:auth:headed":"playwright test --project=chromium-auth --headed",
+    "test:no-auth:headed":"playwright test --project=chromium-no-auth --headed",
     "test:chromium": "npx playwright test --project=chromium",
     "test:debug": "npx playwright test --debug",
     "report": "npx playwright show-report"

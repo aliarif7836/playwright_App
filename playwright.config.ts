@@ -1,6 +1,24 @@
-import dotenv from 'dotenv';
-import { defineConfig, devices } from '@playwright/test';
-dotenv.config();
+import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { defineConfig, devices } from "@playwright/test";
+import { storageStatePath } from "./auth/storageState.ts";
+
+// Define __dirname for ES Modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({
+path:path.resolve(__dirname,".env"),
+
+});
+
+
+// Browser configuration
+const desktopChrome = {
+    ...devices["Desktop Chrome"],
+    headless: false
+};
 
 export default defineConfig({
 
@@ -33,8 +51,44 @@ export default defineConfig({
 
     // Browser projects
     projects: [
+    {
+        name: "Setup",
+        testDir: "./Setup",
+        testMatch: "globalSetup.ts",
+        teardown: "teardown",
+        use: desktopChrome
+    },
+    {
+        name: "teardown",
+        testDir: "./Setup",
+        testMatch: "globalTeardown.ts",
+    },
+    
+{
+    name: "chromium-auth",
+    testDir: "./tests",
+    testMatch: "**/*.spec.ts",
+    testIgnore: "**/loginTest.spec.ts",
+    dependencies: ["Setup"],
+    use: {
+        ...desktopChrome,
+        storageState: storageStatePath
+    },
+},
+{
+    name: "chromium-no-auth",
+    testDir: "./tests",
+    testMatch: "**/loginTest.spec.ts",
+    use: {
+        ...desktopChrome,
+        storageState: { cookies: [], origins: [] }
+        }
+},
+
+
         {
             name: 'chromium',
+            dependencies: ["Setup"],
             use: { ...devices['Desktop Chrome'] }
         },
      
