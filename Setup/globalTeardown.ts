@@ -3,7 +3,7 @@ import { rmSync } from "node:fs";
 
 import { storageStatePath } from "../auth/storageState.ts";
 
-Teardown("cleanup authentication", async () => {
+Teardown("cleanup authentication", () => {
 
     rmSync(storageStatePath, { force: true });
 

@@ -3,15 +3,15 @@ import { Page } from "@playwright/test";
 
 export class HomePage {
 
-   private page: Page;
+   private readonly page: Page;
 
     constructor(page: Page) 
     {
         this.page = page;
     }
 
-    private logoutcta = () => this.page.locator("a[href='/logout']");
-    private productdetails=()=>this.page.locator("(//ul[@class='nav nav-pills nav-justified'])[1]");
+    private readonly logoutcta = () => this.page.locator("a[href='/logout']");
+    private readonly productdetails=()=>this.page.locator("(//ul[@class='nav nav-pills nav-justified'])[1]");
 
     async getLogoutText() {
         await this.logoutcta().waitFor({ state: "visible" });

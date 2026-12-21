@@ -3,16 +3,16 @@ import{Page} from "@playwright/test";
 
 export class LoginPage {
 
-    private page: Page;
+    private readonly page: Page;
 
     constructor(page: Page) {
         this.page = page;
     }
 
 
-     private enteremail=()=>this.page.locator("//input[@data-qa='login-email']");
-     private password=()=>this.page.locator("//input[@data-qa='login-password']");
-     private loginCTA=()=>this.page.locator("//button[@data-qa='login-button']");
+     private readonly enteremail=()=>this.page.locator("//input[@data-qa='login-email']");
+     private readonly password=()=>this.page.locator("//input[@data-qa='login-password']");
+     private readonly loginCTA=()=>this.page.locator("//button[@data-qa='login-button']");
 
 
     async navigate() {
